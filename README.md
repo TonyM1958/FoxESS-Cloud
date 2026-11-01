@@ -829,8 +829,9 @@ This setting can be:
 
 # Version Info
 
-2.9.20 - 2026/11/01<br>
+2.9.21 - 2026/11/01<br>
 Update charge_needed() so it uses 'force_charge_power' when creating charging schedule periods.
+Fix error accessing enumList in get_flag().
 
 2.9.19 - 2026/10/09<br>
 Update validation for 'secondWorkMode' to use schedule properties / enum_list.

@@ -10,7 +10,7 @@ By:       Tony Matthews
 # ALL RIGHTS ARE RESERVED © Tony Matthews 2024
 ##################################################################################################
 
-version = "2.9.20"
+version = "2.9.21"
 print(f"FoxESS-Cloud Open API version {version}")
 
 debug_setting = 1
@@ -1284,7 +1284,7 @@ def get_flag():
                 if modes is not None:
                     work_modes = sorted(modes['enumList'])
                 modes = schedule['properties'].get('secondworkmode')
-                settable_modes = [w for w in work_modes if 'Force' not in w] if modes is None else sorted(modes['enumlist'])
+                settable_modes = [w for w in work_modes if 'Force' not in w] if modes is None else sorted(modes['enumList'])
     return schedule
 
 ##################################################################################################
