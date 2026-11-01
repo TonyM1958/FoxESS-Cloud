@@ -1,7 +1,7 @@
 ##################################################################################################
 """
 Module:   Fox ESS Cloud using Open API
-Updated:  9 October 2026
+Updated:  1 November 2026
 By:       Tony Matthews
 """
 ##################################################################################################
@@ -10,7 +10,7 @@ By:       Tony Matthews
 # ALL RIGHTS ARE RESERVED © Tony Matthews 2024
 ##################################################################################################
 
-version = "2.9.19"
+version = "2.9.20"
 print(f"FoxESS-Cloud Open API version {version}")
 
 debug_setting = 1
@@ -2857,7 +2857,7 @@ def battery_timed(work_mode_timed, kwh_current, capacity, time_to_next, kwh_min=
 
 # use work_mode_timed to generate time periods for the inverter schedule
 def charge_periods(work_mode_timed, base_hour, min_soc, capacity):
-    global steps_per_hour
+    global steps_per_hour, charge_config
     strategy = []
     start = base_hour
     times = []
@@ -2872,6 +2872,7 @@ def charge_periods(work_mode_timed, base_hour, min_soc, capacity):
                 s['fdpwr'] = period.get('fdpwr')
             elif 'ForceCharge' in period['mode']:
                 s['max_soc'] = period.get('max_soc')
+                s['fdpwr'] = int(charge_config['force_charge_power'] * 1000) if charge_config['force_charge_power'] is not None else None
             elif period['mode'] == 'SelfUse' and period['hold'] == 1:
                 s['mode'] = 'ForceDischarge'
                 s['fdpwr'] = 0
@@ -2917,7 +2918,7 @@ charge_config = {
     'discharge_loss': None,           # loss converting stored energy to discharge energy
     'inverter_power': 101,            # Inverter power consumption in W
     'bms_power': 50,                  # BMS power consumption in W
-    'force_charge_power': 5.00,       # charge power in kW when using force charge
+    'force_charge_power': None,       # charge power in kW when using mode scheduler
     'allowed_drain': 4,               # % tolerance below min_soc before float charge starts
     'float_current': 4,               # BMS float charge in A
     'bat_resistance': 0.072,          # internal resistance of a battery

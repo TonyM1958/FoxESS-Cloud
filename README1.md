@@ -372,7 +372,7 @@ charge_loss: None              # loss converting charge energy to stored energy
 discharge_loss: None           # loss converting stored energy to discharge energy
 inverter_power: None           # inverter power consumption in W (dynamically set)
 bms_power: 50                  # BMS power consumption in W
-force_charge_power: 5.00       # power used when Force Charge is scheduled
+force_charge_power: None       # power used when Force Charge is scheduled
 allowed_drain: 4,              # % tolerance below min_soc before float charge starts
 float_current: 4,              # BMS float charge current in A
 bat_resistance: 0.070          # internal resistance of a battery in ohms
@@ -783,10 +783,12 @@ This setting can be:
 
 # Version Info
 
+1.11.5 - 2026/11/01<br>
+Update charge_needed() so it uses 'force_charge_power' when creating charging schedule periods.
+
 1.11.4 - 2026/10/04<br>
 Add 'after' parameter for set_period() to set the work mode After Cut Off for Force Charge and Force Discharge (Issue #31)
 Add f.data_lag to set the history in minutes when getting data using the current date and time.
-
 
 1.11.3 - 2026/03/18<br>
 Fix typo in set_period() - Issue #27

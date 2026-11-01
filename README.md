@@ -409,7 +409,7 @@ charge_loss: None              # loss converting charge energy to stored energy
 discharge_loss: None           # loss converting stored energy to discharge energy
 inverter_power: None           # inverter power consumption in W (dynamically set)
 bms_power: 50                  # BMS power consumption in W
-force_charge_power: 5.00       # power used when Force Charge is scheduled
+force_charge_power: None       # power used when Force Charge is scheduled
 allowed_drain: 4,              # % tolerance below min_soc before float charge starts
 float_current: 4,              # BMS float charge current in A
 bat_resistance: 0.070          # internal resistance of a battery in ohms
@@ -828,6 +828,9 @@ This setting can be:
 
 
 # Version Info
+
+2.9.20 - 2026/11/01<br>
+Update charge_needed() so it uses 'force_charge_power' when creating charging schedule periods.
 
 2.9.19 - 2026/10/09<br>
 Update validation for 'secondWorkMode' to use schedule properties / enum_list.
